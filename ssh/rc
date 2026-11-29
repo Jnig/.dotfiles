@@ -1,0 +1,8 @@
+#!/bin/sh
+# Run by sshd on every login, before the shell starts. Point a stable symlink at
+# this connection's forwarded agent socket so every shell (including ones inside
+# a long-running tmux, and non-interactive ones) can use ~/.ssh/agent.sock.
+# Note: when this file exists sshd skips its own xauth setup (no X11 forwarding).
+if [ -S "$SSH_AUTH_SOCK" ]; then
+  ln -sfn "$SSH_AUTH_SOCK" "$HOME/.ssh/agent.sock"
+fi

@@ -22,18 +22,9 @@ export PNPM_HOME="$HOME/.local/share/pnpm"
 export PATH="$HOME/bin:$HOME/.local/bin:$PNPM_HOME:$PATH"
 [[ -d /opt/nvim-linux-x86_64/bin ]] && export PATH="/opt/nvim-linux-x86_64/bin:$PATH"
 
-# Inside tmux on a remote machine, use a stable agent symlink. Each SSH connection
-# has its own forwarded agent socket that disappears when it closes, so before
-# every command repoint the symlink to the newest live socket if it went stale.
-if [[ -n $TMUX && -n $SSH_CONNECTION ]]; then
-  export SSH_AUTH_SOCK=$HOME/.ssh/agent.sock
-  _fix_agent_sock() {
-    [[ -S $SSH_AUTH_SOCK ]] && return
-    local socks=( /tmp/ssh-*/agent.*(N=om) )
-    (( $#socks )) && ln -sfn $socks[1] $SSH_AUTH_SOCK
-  }
-  preexec_functions+=(_fix_agent_sock)
-fi
+# On a remote machine, use the stable agent symlink that ~/.ssh/rc repoints to
+# the newest forwarded socket on every login (also fixes shells inside tmux).
+[[ -n $SSH_CONNECTION && -L $HOME/.ssh/agent.sock ]] && export SSH_AUTH_SOCK=$HOME/.ssh/agent.sock
 
 # ==========================================================================
 # History & options
