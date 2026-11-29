@@ -27,7 +27,7 @@ brew "wget"
 
 # macOS apps
 if OS.mac?
-  tap "nikitabobko/tap"
+  tap "nikitabobko/tap", trusted: { casks: ["aerospace"] }
 
   cask "aerospace"
   cask "font-fira-code-nerd-font"
