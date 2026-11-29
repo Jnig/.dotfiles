@@ -24,3 +24,4 @@ adjust-cell-height = 15%
 cursor-style = block
 cursor-style-blink = true
 unfocused-split-opacity = 0.85
+macos-window-shadow = false
