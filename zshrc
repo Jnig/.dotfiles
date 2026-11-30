@@ -96,6 +96,27 @@ dev() {
 }
 
 # ==========================================================================
+# Terminal mode reset
+# ==========================================================================
+# Reset terminal input modes left stuck after an abrupt disconnect (e.g. broken
+# SSH pipe) or crashed TUI: Kitty keyboard stack, xterm modifyOtherKeys, mouse
+# tracking, and focus reporting. Only runs after a command executes so shell
+# startup stays silent for Powerlevel10k instant prompt.
+_reset_terminal_modes() {
+  [[ -t 1 && $TERM != dumb ]] && printf '\e[<99u\e[>4;0m\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?1004l'
+}
+_term_needs_reset=0
+_mark_term_reset() { _term_needs_reset=1; }
+_maybe_reset_term() {
+  (( _term_needs_reset )) || return
+  _term_needs_reset=0
+  _reset_terminal_modes
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook preexec _mark_term_reset
+add-zsh-hook precmd _maybe_reset_term
+
+# ==========================================================================
 # Dotfiles update check
 # ==========================================================================
 # Fetches ~/.dotfiles in the background (at most every 6h) and prints a notice
