@@ -24,6 +24,8 @@ brew "stylua"
 brew "tmux"
 brew "universal-ctags"
 brew "wget"
+brew "gh"
+
 
 # macOS apps
 if OS.mac?
