@@ -5,6 +5,11 @@ vim.o.relativenumber = true -- other lines show their distance from the cursor, 
 vim.o.showmode = false -- lualine already shows the mode, so hide "-- INSERT --"
 vim.o.laststatus = 3 -- one status bar across the screen instead of one per window
 vim.o.clipboard = "unnamedplus" -- yank, delete and put use the system clipboard
+vim.o.wrap = true -- soft-wrap long lines instead of clipping them at the window edge
+vim.o.linebreak = true -- wrap at word boundaries rather than mid-word
+vim.o.breakindent = true -- preserve indentation on wrapped continuation lines
+
+vim.keymap.set("n", "<leader>uw", "<cmd>setlocal wrap!<cr>", { desc = "Toggle line wrap" })
 
 -- Over SSH there is no local clipboard tool, so copy with OSC 52: the terminal (through tmux,
 -- which has set-clipboard on) puts the text on the local machine's clipboard. Paste returns the
@@ -140,7 +145,7 @@ require("lazy").setup({
     config = function()
       require("nvim-treesitter").install({ "typescript", "tsx", "javascript", "vue", "html", "css", "scss" })
       vim.api.nvim_create_autocmd("FileType", {
-        pattern = { "typescript", "typescriptreact", "javascript", "javascriptreact", "vue" },
+        pattern = { "typescript", "typescriptreact", "javascript", "javascriptreact", "vue", "markdown" },
         callback = function()
           vim.treesitter.start()
         end,
@@ -174,6 +179,16 @@ require("lazy").setup({
       { "<leader>re", "<cmd>Review edit<cr>", desc = "Review: edit comment" },
       { "<leader>rd", "<cmd>Review delete<cr>", desc = "Review: delete comment" },
       { "<leader>rx", "<cmd>Review export<cr>", desc = "Review: export" },
+    },
+    opts = {},
+  },
+  {
+    "MeanderingProgrammer/render-markdown.nvim",
+    ft = { "markdown" },
+    cmd = { "RenderMarkdown" },
+    dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
+    keys = {
+      { "<leader>um", "<cmd>RenderMarkdown toggle<cr>", desc = "Toggle markdown rendering" },
     },
     opts = {},
   },
