@@ -2,7 +2,7 @@ shell-integration-features = ssh-env,no-cursor
 window-decoration = false
 window-save-state = never
 clipboard-paste-protection = false
-font-family = JetBrains Mono
+# Uses Ghostty's bundled JetBrains Mono (variable) + Symbols Nerd Font Mono
 font-size = 13
 confirm-close-surface = false 
 clipboard-read = allow
@@ -18,9 +18,12 @@ window-padding-x = 4
 window-padding-y = 0
 window-padding-balance = false
 window-padding-color = extend
-font-thicken = true
-font-thicken-strength = 150
+font-variation = wght=450
+font-variation-bold = wght=700
+font-variation-italic = wght=450
+font-variation-bold-italic = wght=700
 adjust-cell-height = 15%
+adjust-underline-position = 2
 cursor-style = block
 cursor-style-blink = true
 unfocused-split-opacity = 0.85

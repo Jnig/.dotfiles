@@ -30,9 +30,7 @@ if OS.mac?
   tap "nikitabobko/tap", trusted: { casks: ["aerospace"] }
 
   cask "aerospace"
-  cask "font-fira-code-nerd-font"
-  cask "font-hack-nerd-font"
-  cask "font-iosevka-nerd-font"
+  cask "font-jetbrains-mono" # for non-Ghostty apps (Ghostty bundles JetBrains Mono + Nerd Font symbols)
   cask "ghostty"
   cask "karabiner-elements"
   cask "maccy"
