@@ -19,6 +19,12 @@ link "$DOTFILES/config/nvim"    ~/.config/nvim
 link "$DOTFILES/config/claude/settings.json" ~/.claude/settings.json
 link "$DOTFILES/config/agy/settings.json"    ~/.gemini/antigravity-cli/settings.json
 
+# Codex writes local project trust decisions to this file.
+if [[ ! -e ~/.codex/config.toml && ! -L ~/.codex/config.toml ]]; then
+  mkdir -p ~/.codex
+  install -m 600 "$DOTFILES/config/codex/config.toml" ~/.codex/config.toml
+fi
+
 # macOS only
 if [[ "$(uname)" == "Darwin" ]]; then
   link "$DOTFILES/config/ghostty"   ~/.config/ghostty

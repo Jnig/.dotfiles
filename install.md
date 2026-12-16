@@ -10,6 +10,7 @@ git clone git@github.com:Jnig/.dotfiles.git ~/.dotfiles
 `install.sh` can be run again at any time. It:
 
 - links the configs into `~` and `~/.config` (Ghostty, AeroSpace and Karabiner only on macOS)
+- copies Codex defaults to `~/.codex/config.toml` only if missing, keeping project trust local
 - installs packages from `Brewfile` (macOS apps only on macOS)
 - on macOS, runs `setup-macos.sh` (login items, SSH keychain, Dock)
 
