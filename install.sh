@@ -6,6 +6,10 @@ DOTFILES="$HOME/.dotfiles"
 
 link() {
   mkdir -p "$(dirname "$2")"
+  # ln would create a link inside an existing directory.
+  if [[ -d "$2" && ! -L "$2" ]]; then
+    rm -rf -- "$2"
+  fi
   ln -sfn "$1" "$2"
   echo "Linked $2"
 }
@@ -19,11 +23,10 @@ link "$DOTFILES/config/nvim"    ~/.config/nvim
 link "$DOTFILES/config/claude/settings.json" ~/.claude/settings.json
 link "$DOTFILES/config/agy/settings.json"    ~/.gemini/antigravity-cli/settings.json
 
-# Codex writes local project trust decisions to this file.
-if [[ ! -e ~/.codex/config.toml && ! -L ~/.codex/config.toml ]]; then
-  mkdir -p ~/.codex
-  install -m 600 "$DOTFILES/config/codex/config.toml" ~/.codex/config.toml
-fi
+# Keep Codex project trust changes local between installs.
+mkdir -p ~/.codex
+rm -rf -- ~/.codex/config.toml
+install -m 600 "$DOTFILES/config/codex/config.toml" ~/.codex/config.toml
 
 # macOS only
 if [[ "$(uname)" == "Darwin" ]]; then
