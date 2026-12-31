@@ -7,3 +7,7 @@ sandbox_mode = "danger-full-access"
 [tui]
 status_line = ["model-with-reasoning", "current-dir", "context-used", "five-hour-limit", "weekly-limit"]
 status_line_use_colors = true
+
+[features]
+memories = false
+external_agent_memory_import = false
